@@ -1,0 +1,545 @@
+/*------------------------------------*\
+    #COLORS
+\*------------------------------------*/
+// 가격: $color-dark-grey, $color-light-grey
+
+// 테마, 기본 배경 색
+$color-bg: #F4F9FF;
+
+// 무채색
+$color-white: #fff;
+$color-grey01: #E9E9E9;
+$color-grey02: #8D8D8D;
+$color-grey03: #606060;
+$color-black: #000;
+
+// 유채색
+$color-red: #FF5050;
+$color-light-red: #FD7B7B;
+$color-blue: #4356FF;
+$color-light-blue: #97aaff;
+$color-green: #38AE00;
+
+// 버튼
+$color-button: #4356FF;
+$color-button-active: #C8CDFF;
+
+
+// 카테고리 (필요시 추가)
+$color-tag-black: #000;
+$color-tag-red: #FF0000;
+$color-tag-purple: #AD00FF;
+$color-tag-orange: #FFB800;
+$color-tag-light-green: #7AC26D;
+$color-tag-etc: #B6B6B6;
+// $color-tag-skyblue: #00E0FF;
+
+
+
+/*------------------------------------*\
+    #TYPOGRAPHY
+\*------------------------------------*/
+
+/* 1rem === 16px 기준 */
+
+$font-family: "Hahmlet", serif;
+
+$font-size-sm: 0.7rem;
+$font-size-sm2: 0.8rem;
+$font-size-md: 1rem;
+$font-size-lg: 1.1rem;
+
+$font-size-h1: 1.875rem; // 30px
+$font-size-h2: 1.375rem; // 22px
+$font-size-h3: 1.065rem; // 17px;
+
+/*------------------------------------*\
+    #SIZES
+\*------------------------------------*/
+// border-radius
+$border-radius01: 5px;
+$border-radius02: 10px;
+$border-radius03: 20px;
+
+// padding
+$padding01: 10px;
+$padding02: 20px;
+$padding-em01: 0.4em;
+$padding-em02: 0.5em;
+$padding-em03: 0.6em;
+$padding-em04: 1em;
+$padding-rem01: 0.5rem;
+$padding-rem02: 1rem;
+
+$padding-left01: 15px;
+
+// margin
+$margin-right01: 5px;
+
+$margin-bottom01: 5px;
+$margin-bottom02: 10px;
+$margin-bottom03: 15px;
+$margin-bottom04: 20px;
+
+html {
+	min-height : 100%;
+  height: 100%; 
+  overflow:auto;
+}
+
+body {
+	min-height : 100%;
+  height: 100%;
+  background-color: #FFFFFF;
+}
+
+section {
+    padding: $padding02;
+  }
+  
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-bottom: 0.4em;
+  }
+  
+  h1 {
+    font-size: $font-size-h1;
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: $font-size-h2;
+    line-height: 1.3;
+  }
+  h3 {
+    font-size: $font-size-h3;
+    line-height: 1.4;
+  }
+  h4 {
+    font-size: $font-size-md;
+  }
+  
+  p,
+  label {
+    margin: 0.5em 0;
+    display: block;
+  }
+  
+ 
+  
+  span {
+  }
+  
+  ul,
+  ol {
+    margin: 0;
+    padding: $padding-em02;
+  }
+  
+  li {
+    list-style: none;
+    margin-bottom: 0.4em;
+  }
+  
+  button,
+  input {
+    border-radius: 5px; // 변수로 수정요망
+    line-height: 1.2;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  
+  input {
+    outline: none;
+    padding: $padding-rem01;
+    border: solid 2px $color-light-blue;
+    margin-right: 1em;
+  }
+  
+  input:focus {
+    border: solid 2px $color-grey03;
+  }
+  
+  button {
+    color: $color-white;
+    outline: none;
+    border: 0;
+    margin: 0;
+  }
+ 
+  
+  button:active {
+    background-color: $color-button-active;
+  }
+  
+  a:link,
+  a:visited,
+  a:hover,
+  a:active {
+    padding: $padding-em02;
+    font-weight: 700;
+    color: $color-black;
+    text-decoration: none;
+  }
+
+
+  * { 
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+.Home {
+    text-align: center;
+}
+.list-area {
+    margin-top: 20ox;
+    .menuDiv {
+        display: inline-block;
+        vertical-align: middle;
+        width: calc(50% - 20px);
+        &:first-of-type {
+            margin-right: 10px;
+        }
+        .board-are {   
+            border: 1px solid #ccc;
+        }
+    }
+}
+
+.list-area {
+  margin-top: 100px;
+  .menuDiv {
+    box-sizing: border-box;
+    .menuTitle {
+      text-align: left;
+    }
+  }
+}
+
+.board-list {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  box-sizing: border-box;
+  li {
+      width: 100%;
+      height: 40px;
+      line-height: 40px;
+      a {
+          padding: 0;
+          font-weight: normal;
+      }
+      div {
+          display: inline-block;
+          vertical-align: middle;
+          &.idx {
+              width: 10%;
+          }
+          &.title {
+              width: 45%;
+              text-align: left;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+          }
+          &.user {
+              width: 25%;
+              img {
+                  display: inline-block;
+                  vertical-align: middle;
+                  widows: 35px;
+                  height: 35px;
+                  border-radius: 50%;
+              }
+              span {
+                  padding-left: 10px;
+              }
+          }
+          &.date {
+              width: 20%;
+          }
+          &.th {
+            text-align: center;
+            font-weight: bold;
+          }
+      }
+      &.empty {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+  }
+}
+.homeMode {
+  .board-list {
+      min-height: 155px;
+      li {
+        height: 21px;
+        line-height: 21px;
+          div {
+              &.title {
+                  width: 70%;
+              }
+              &.date {
+                  width: 30%
+              }
+          }
+      }
+  }
+}
+
+// 탭 영역
+.tabs {
+  .tabitems {
+    width: 100%;
+    position: relative;
+    margin: 0 0 24px 0;
+    padding: 0;
+    .item {
+      display: inline-block;
+      vertical-align: middle;
+      width: calc(100% / 3);
+      height: 50px;
+      line-height: 50px;
+      border-bottom: 1px solid #d1d1d1;
+      .tabBtn {
+        position: relative;
+        background: initial;
+        text-align: center;
+        font-size: $font-size-lg;
+        font-family: "Hahmlet", serif;
+        width: 100%;
+        height: 100%;
+        color: #5A382C;
+        cursor: pointer;
+        &.active, &:active {
+          border-radius: 0;
+          border-bottom: 3px solid #5A382C;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}
+
+
+// 상품 리스트
+
+.tabContents {
+  .subtitle {
+    text-align: left;
+    margin-bottom: 28px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    // background: #f1f1f1;
+    background-color: #5A382C;
+    color: #fff;
+    font-weight: bold;
+  }
+  .contentItem {
+      background: #FFFFFF;
+      margin-bottom: 28px;
+      box-shadow: 1px 1px 5px;
+    .itemImg {
+      display: inline-block;
+      vertical-align: middle;
+      width: 45%;
+      img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    .itemTxt {
+      display: inline-block;
+      vertical-align: middle;
+      width: 55%;
+      padding: 20px;
+      li {
+          font-size: $font-size-sm2;
+          margin: 0;
+          color: #000;
+      }
+      &.text-right {
+          text-align: right;
+      }
+      &.text-left {
+          text-align: left;
+      }
+      .item_title {
+          font-size: $font-size-h2;
+          font-weight: bold;
+      }
+      .item_txt { 
+          margin-top: 10px;
+          padding-top: 10px;
+          border-top: 1px solid;
+          text-align: center;
+          font-weight: bold;
+      }
+    }
+  }
+}
+
+// 네비 바
+.menubar {
+  width: 100%;
+  margin-top: 14px;
+  // margin-bottom: 24px;
+  padding-bottom: 5px;
+  // border-bottom: 2px solid;
+  .main-area {
+    a {
+      display: block;
+      background: url('../../assets/image/mainlogo.jpg') center / contain no-repeat;
+      height: 200px;
+      background-color: initial;
+      font-size: 0;
+      &.active {
+        border-bottom: none;
+      }
+    }
+    padding: 24px 0;
+  }
+  .else-area {
+    a {
+      display: inline-block;
+      width: calc(100% / 4);
+      height: 100%;
+      // background-color: #fff;
+      border: 0;
+      font-size: $font-size-h2;
+      font-weight: bold;
+      color: #5A382C;
+  
+      &.active {
+        color: #000;
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+// 메인 레이아웃
+.mainLayout {
+  margin-top: 24px;
+  text-align: center;
+  .fixLine {
+    display: block;
+    position: fixed;
+    height: 14px;
+    width: 100%;
+    z-index: 100;
+    &.top {
+      top: 0;
+      left: 0;     
+      background-color: #CB333B;
+    }
+    &.bottom {
+      bottom: 0;
+      left: 0;     
+      background-color: #007A33;
+    }
+  }
+  .main_contents {
+    margin: 0 auto;
+    width: calc(100% - 240px);
+    padding-bottom: 150px;
+  }
+}
+
+// 모바일
+
+@media screen and (max-width: 780px) {
+	.mainLayout {
+    .main_contents {
+      width: 100%;
+    }
+  }
+  .tabs {
+    .tabitems {
+      .item {
+        .tabBtn {
+          font-size: $font-size-md;
+          padding: .1rem;
+          margin: 0rem;
+        }
+      }
+    }
+  }
+  .menubar {
+    .else-area {
+      a {
+        display: inline-block;
+        width: calc(100% / 4);
+        height: 100%;
+        // background-color: #fff;
+        border: 0;
+        font-size: $font-size-h3;
+        font-weight: bold;
+        color: #5A382C;
+    
+        &.active {
+          color: #000;
+        }
+      }
+    }
+  }
+  // 상품 리스트
+  .tabContents { 
+    .contentItem {
+      width: calc(100% - 40px);
+      margin: 0 auto;
+      margin-bottom: 28px;
+      .itemImg {
+        display: block;
+        width: 100%;
+        img {
+          width: 100%;
+          height: 100%;
+        }
+      }
+      .itemTxt {
+        display: block;
+        width: 100%;
+        li {
+            font-size: $font-size-sm2;
+            margin: 0;
+            color: #000;
+        }
+        &.text-right {
+            text-align: center;
+        }
+        &.text-left {
+            text-align: center;
+        }
+        .item_title {
+            font-size: $font-size-h2;
+            font-weight: bold;
+        }
+        .item_txt { 
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid;
+            text-align: center;
+            font-weight: bold;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .tabs {
+    .tabitems {
+      .item {
+        .tabBtn {
+          font-size: .9rem;
+        }
+      }
+    }
+  }
+}
+

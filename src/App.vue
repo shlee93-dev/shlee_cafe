@@ -1,26 +1,29 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <router-view :key="$route.fullPath" />
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
-
+import TheNavBar from '@/components/common/nav-bar.vue';
 export default {
   name: 'App',
   components: {
-    HelloWorld
+    TheNavBar
   }
 }
 </script>
 
 <style>
 #app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
+  font-family: "Hahmlet", serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+  color: #5A382C;
+  margin: 0 40px 40px;
+}
+@media screen and (max-width: 640px) {
+  #app {
+    margin: 0 20px 40px;
+  }
 }
 </style>
